@@ -1,0 +1,9 @@
+__pycache__/
+tmp/
+.mplconfig/
+*.pyc
+*.joblib
+*.pkl
+complaints.csv
+complaints.csv.zip
+complaints.xlsx

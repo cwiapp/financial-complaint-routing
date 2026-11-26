@@ -1,0 +1,56 @@
+{
+  "protocol_version": "stage3-v1-frozen-before-modeling",
+  "source": {
+    "archive_name": "complaints.csv.zip",
+    "sha256": "850d5d220285abecb4d4b94ae4c92a8f318476ce14bd0460c3d6361c79ae9694",
+    "prefix_rows": 1048575,
+    "phase2_frozen_sha256": "bca36e5f098086db9865255f82eaa0adabfc32dd796844cc3bc024ad0f25de1a",
+    "phase2_reference_sha256": "cde6308d42f1eddfea3f59619bf05a4a832c06aab3327d1b8a52ae48f9928c6a"
+  },
+  "split": {
+    "train_through": "2026-03-31",
+    "validation_month": "2026-04",
+    "retrospective_test_month": "2026-05",
+    "excluded_prior_trial_month": "2026-06",
+    "expected_counts": {"train": 3615, "validation": 6112, "test": 2742}
+  },
+  "features": {
+    "input": "Consumer complaint narrative only",
+    "tokenizer": "phase2_frozen.tokenize: English alphabetic tokens length>=2, all-x redaction tokens removed, first 5000 tokens",
+    "tfidf": {
+      "min_df": 2,
+      "ngram_range": [1, 2],
+      "max_features": 20000,
+      "sublinear_tf": true,
+      "norm": "l2",
+      "dtype": "float32"
+    }
+  },
+  "models": {
+    "naive_bayes": {"alpha": [0.1, 1.0, 5.0], "min_doc_freq": 2},
+    "logistic_regression": {"C": [0.25, 1.0, 4.0], "class_weight": [null, "balanced"], "penalty": "l2", "solver": "lbfgs", "max_iter": 2000, "tol": 0.0001},
+    "rbf_svc": {"C": [1.0, 4.0], "gamma": ["scale", 1.0], "class_weight": [null, "balanced"], "probability": false}
+  },
+  "selection": {
+    "primary_metric": "validation macro-F1 across six classes",
+    "shortlist_tolerance_absolute": 0.01,
+    "family_preference": ["logistic_regression", "naive_bayes", "rbf_svc"],
+    "max_validation_prediction_ms_per_document": 5.0,
+    "min_per_class_validation_recall": 0.30,
+    "fallback": "highest validation macro-F1 with explicit constraint failure",
+    "no_train_plus_validation_refit": true
+  },
+  "analysis": {
+    "repeat_fit_seeds": [42, 43, 44],
+    "bootstrap_replicates": 500,
+    "bootstrap_seed": 42,
+    "paired_comparison": "selected model minus phase2 naive Bayes on the same May rows",
+    "validation_robustness": "remove every tenth token from each validation narrative, models fixed",
+    "logistic_unigram_ablation": "same chosen logistic C and class_weight, validation only, not used for selection",
+    "logistic_learning_fractions": [0.25, 0.5, 1.0],
+    "subgroup_min_n": 30,
+    "may_subgroups": ["length<500", "length500-1999", "length>=2000", "redacted", "May1-15", "May16-31"],
+    "safe_terms_for_logistic_coefficients": ["debt", "collector", "credit", "card", "checking", "savings", "transfer", "mortgage", "escrow", "report", "bureau"]
+  },
+  "runtime": {"single_thread_numeric_libraries": true, "no_raw_text_export": true}
+}

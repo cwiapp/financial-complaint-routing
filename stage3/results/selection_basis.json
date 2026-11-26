@@ -1,0 +1,109 @@
+{
+  "frozen_at_utc": "2026-11-26T10:58:24.414938+00:00",
+  "config_sha256": "548d6c3a5c1172f8ed6ed55048cfcad931be87519532641c82ffec916b759475",
+  "source_sha256": "850d5d220285abecb4d4b94ae4c92a8f318476ce14bd0460c3d6361c79ae9694",
+  "validation_only": true,
+  "may_outcomes_consulted_for_this_selection": false,
+  "may_previously_inspected_in_stage2": true,
+  "candidate_count": 17,
+  "selected_family": "logistic_regression",
+  "selected_params": {
+    "C": 4.0,
+    "class_weight": "balanced"
+  },
+  "selected_validation": {
+    "family": "logistic_regression",
+    "params": {
+      "C": 4.0,
+      "class_weight": "balanced"
+    },
+    "order": 8,
+    "accuracy": 0.8049738219895288,
+    "macro_f1": 0.7696823192662445,
+    "per_class_recall": {
+      "Debt collection": 0.8717678100263853,
+      "Checking or savings account": 0.8094555873925502,
+      "Credit card": 0.8066176470588236,
+      "Money transfer, virtual currency, or money service": 0.5582990397805213,
+      "Mortgage": 0.921875,
+      "Credit reporting or other personal consumer reports": 0.7363636363636363
+    },
+    "fit_seconds": 2.2018889999999374,
+    "prediction_ms_per_doc": 0.2037921956805075,
+    "convergence_warnings": 0
+  },
+  "family_best": {
+    "naive_bayes": {
+      "family": "naive_bayes",
+      "params": {
+        "alpha": 1.0
+      },
+      "order": 1,
+      "accuracy": 0.7480366492146597,
+      "macro_f1": 0.7171977374596579,
+      "per_class_recall": {
+        "Debt collection": 0.7825857519788918,
+        "Checking or savings account": 0.830945558739255,
+        "Credit card": 0.7264705882352941,
+        "Money transfer, virtual currency, or money service": 0.4444444444444444,
+        "Mortgage": 0.8984375,
+        "Credit reporting or other personal consumer reports": 0.7136363636363636
+      },
+      "fit_seconds": 0.42010040000059234,
+      "prediction_ms_per_doc": 0.25573884162314475,
+      "convergence_warnings": 0
+    },
+    "logistic_regression": {
+      "family": "logistic_regression",
+      "params": {
+        "C": 4.0,
+        "class_weight": "balanced"
+      },
+      "order": 8,
+      "accuracy": 0.8049738219895288,
+      "macro_f1": 0.7696823192662445,
+      "per_class_recall": {
+        "Debt collection": 0.8717678100263853,
+        "Checking or savings account": 0.8094555873925502,
+        "Credit card": 0.8066176470588236,
+        "Money transfer, virtual currency, or money service": 0.5582990397805213,
+        "Mortgage": 0.921875,
+        "Credit reporting or other personal consumer reports": 0.7363636363636363
+      },
+      "fit_seconds": 2.2018889999999374,
+      "prediction_ms_per_doc": 0.2037921956805075,
+      "convergence_warnings": 0
+    },
+    "rbf_svc": {
+      "family": "rbf_svc",
+      "params": {
+        "C": 1.0,
+        "gamma": 1.0,
+        "class_weight": "balanced"
+      },
+      "order": 12,
+      "accuracy": 0.7784685863874345,
+      "macro_f1": 0.7156124178828452,
+      "per_class_recall": {
+        "Debt collection": 0.9013192612137203,
+        "Checking or savings account": 0.8653295128939829,
+        "Credit card": 0.7985294117647059,
+        "Money transfer, virtual currency, or money service": 0.3278463648834019,
+        "Mortgage": 0.802734375,
+        "Credit reporting or other personal consumer reports": 0.4818181818181818
+      },
+      "fit_seconds": 18.003258700002334,
+      "prediction_ms_per_doc": 3.137820320680547,
+      "convergence_warnings": 0
+    }
+  },
+  "global_best_validation_macro_f1": 0.7696823192662445,
+  "shortlist_families": [
+    "logistic_regression"
+  ],
+  "eligible_families": [
+    "logistic_regression"
+  ],
+  "constraints_passed": true,
+  "reason": "within 0.01 of best April macro-F1; recall and latency gates passed; frozen family preference"
+}

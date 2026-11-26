@@ -1,0 +1,2181 @@
+{
+  "protocol": {
+    "version": "stage3-v1-frozen-before-modeling",
+    "config_sha256": "548d6c3a5c1172f8ed6ed55048cfcad931be87519532641c82ffec916b759475",
+    "phase2_frozen_hashes": {
+      "phase2_frozen.py": "bca36e5f098086db9865255f82eaa0adabfc32dd796844cc3bc024ad0f25de1a",
+      "phase2_reference.json": "cde6308d42f1eddfea3f59619bf05a4a832c06aab3327d1b8a52ae48f9928c6a"
+    },
+    "may_status": "retrospective; May was viewed in stage2; no May-based model or hyperparameter choice",
+    "no_train_validation_refit": true,
+    "input_feature": "narrative text only; English tokens extracted without language filtering"
+  },
+  "source": {
+    "archive": "complaints.csv.zip",
+    "sha256": "850d5d220285abecb4d4b94ae4c92a8f318476ce14bd0460c3d6361c79ae9694",
+    "rows_read": 1048575,
+    "nonempty_narratives": 17093,
+    "six_class_narratives": 14919
+  },
+  "deduplication": {
+    "normalized_text_groups": 13415,
+    "duplicate_extra_rows": 1504,
+    "conflicting_label_groups_excluded": 0,
+    "conflicting_rows_excluded": 0,
+    "earliest_day_conflicting_groups_excluded": 0,
+    "earliest_day_conflicting_rows_excluded": 0,
+    "later_label_disagreement_groups_kept_first": 1,
+    "later_label_disagreement_rows_dropped": 1,
+    "first_observation_policy": "first receipt day fixes the label; same-day cross-label ambiguity excludes group; later labels cannot remove earlier group",
+    "unique_first_observation_rows": 13415
+  },
+  "splits": {
+    "train": {
+      "n": 3615,
+      "date_min": "2016-01-11",
+      "date_max": "2026-03-31",
+      "class_counts": {
+        "Debt collection": 1465,
+        "Checking or savings account": 688,
+        "Credit card": 685,
+        "Money transfer, virtual currency, or money service": 305,
+        "Mortgage": 255,
+        "Credit reporting or other personal consumer reports": 217
+      }
+    },
+    "validation": {
+      "n": 6112,
+      "date_min": "2026-04-01",
+      "date_max": "2026-04-30",
+      "class_counts": {
+        "Debt collection": 1895,
+        "Checking or savings account": 1396,
+        "Credit card": 1360,
+        "Money transfer, virtual currency, or money service": 729,
+        "Mortgage": 512,
+        "Credit reporting or other personal consumer reports": 220
+      }
+    },
+    "test": {
+      "n": 2742,
+      "date_min": "2026-05-01",
+      "date_max": "2026-05-31",
+      "class_counts": {
+        "Debt collection": 772,
+        "Checking or savings account": 649,
+        "Credit card": 665,
+        "Money transfer, virtual currency, or money service": 249,
+        "Mortgage": 241,
+        "Credit reporting or other personal consumer reports": 166
+      }
+    }
+  },
+  "validation_candidates": [
+    {
+      "family": "naive_bayes",
+      "params": {
+        "alpha": 0.1
+      },
+      "order": 0,
+      "accuracy": 0.743619109947644,
+      "macro_f1": 0.7162025712926737,
+      "per_class_recall": {
+        "Debt collection": 0.7567282321899736,
+        "Checking or savings account": 0.8001432664756447,
+        "Credit card": 0.7235294117647059,
+        "Money transfer, virtual currency, or money service": 0.5034293552812071,
+        "Mortgage": 0.908203125,
+        "Credit reporting or other personal consumer reports": 0.8090909090909091
+      },
+      "fit_seconds": 0.42010040000059234,
+      "prediction_ms_per_doc": 0.25969391361254257,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "naive_bayes",
+      "params": {
+        "alpha": 1.0
+      },
+      "order": 1,
+      "accuracy": 0.7480366492146597,
+      "macro_f1": 0.7171977374596579,
+      "per_class_recall": {
+        "Debt collection": 0.7825857519788918,
+        "Checking or savings account": 0.830945558739255,
+        "Credit card": 0.7264705882352941,
+        "Money transfer, virtual currency, or money service": 0.4444444444444444,
+        "Mortgage": 0.8984375,
+        "Credit reporting or other personal consumer reports": 0.7136363636363636
+      },
+      "fit_seconds": 0.42010040000059234,
+      "prediction_ms_per_doc": 0.25573884162314475,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "naive_bayes",
+      "params": {
+        "alpha": 5.0
+      },
+      "order": 2,
+      "accuracy": 0.6961714659685864,
+      "macro_f1": 0.534621703148081,
+      "per_class_recall": {
+        "Debt collection": 0.8701846965699208,
+        "Checking or savings account": 0.8724928366762178,
+        "Credit card": 0.7213235294117647,
+        "Money transfer, virtual currency, or money service": 0.04801097393689986,
+        "Mortgage": 0.70703125,
+        "Credit reporting or other personal consumer reports": 0.045454545454545456
+      },
+      "fit_seconds": 0.42010040000059234,
+      "prediction_ms_per_doc": 0.2565627126961953,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "logistic_regression",
+      "params": {
+        "C": 0.25,
+        "class_weight": null
+      },
+      "order": 3,
+      "accuracy": 0.6904450261780105,
+      "macro_f1": 0.4791324564038812,
+      "per_class_recall": {
+        "Debt collection": 0.9757255936675462,
+        "Checking or savings account": 0.836676217765043,
+        "Credit card": 0.7286764705882353,
+        "Money transfer, virtual currency, or money service": 0.02606310013717421,
+        "Mortgage": 0.373046875,
+        "Credit reporting or other personal consumer reports": 0.00909090909090909
+      },
+      "fit_seconds": 1.501642900000661,
+      "prediction_ms_per_doc": 0.2036568390053617,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "logistic_regression",
+      "params": {
+        "C": 0.25,
+        "class_weight": "balanced"
+      },
+      "order": 4,
+      "accuracy": 0.775032722513089,
+      "macro_f1": 0.7444004112115316,
+      "per_class_recall": {
+        "Debt collection": 0.7736147757255937,
+        "Checking or savings account": 0.7779369627507163,
+        "Credit card": 0.7779411764705882,
+        "Money transfer, virtual currency, or money service": 0.6241426611796982,
+        "Mortgage": 0.939453125,
+        "Credit reporting or other personal consumer reports": 0.8681818181818182
+      },
+      "fit_seconds": 1.463906600001792,
+      "prediction_ms_per_doc": 0.20358169175414764,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "logistic_regression",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "order": 5,
+      "accuracy": 0.7673429319371727,
+      "macro_f1": 0.6662722748415543,
+      "per_class_recall": {
+        "Debt collection": 0.9562005277044855,
+        "Checking or savings account": 0.8488538681948424,
+        "Credit card": 0.7867647058823529,
+        "Money transfer, virtual currency, or money service": 0.24417009602194786,
+        "Mortgage": 0.765625,
+        "Credit reporting or other personal consumer reports": 0.2409090909090909
+      },
+      "fit_seconds": 1.770390400000906,
+      "prediction_ms_per_doc": 0.2036988056283203,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "logistic_regression",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "order": 6,
+      "accuracy": 0.8018651832460733,
+      "macro_f1": 0.7681359238242359,
+      "per_class_recall": {
+        "Debt collection": 0.8448548812664908,
+        "Checking or savings account": 0.8015759312320917,
+        "Credit card": 0.7977941176470589,
+        "Money transfer, virtual currency, or money service": 0.6090534979423868,
+        "Mortgage": 0.931640625,
+        "Credit reporting or other personal consumer reports": 0.7954545454545454
+      },
+      "fit_seconds": 1.718941499999346,
+      "prediction_ms_per_doc": 0.20364574607318095,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "logistic_regression",
+      "params": {
+        "C": 4.0,
+        "class_weight": null
+      },
+      "order": 7,
+      "accuracy": 0.7928664921465969,
+      "macro_f1": 0.7359941852244622,
+      "per_class_recall": {
+        "Debt collection": 0.941952506596306,
+        "Checking or savings account": 0.8345272206303725,
+        "Credit card": 0.7904411764705882,
+        "Money transfer, virtual currency, or money service": 0.39643347050754457,
+        "Mortgage": 0.84375,
+        "Credit reporting or other personal consumer reports": 0.45454545454545453
+      },
+      "fit_seconds": 2.156788200001756,
+      "prediction_ms_per_doc": 0.20388833442389137,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "logistic_regression",
+      "params": {
+        "C": 4.0,
+        "class_weight": "balanced"
+      },
+      "order": 8,
+      "accuracy": 0.8049738219895288,
+      "macro_f1": 0.7696823192662445,
+      "per_class_recall": {
+        "Debt collection": 0.8717678100263853,
+        "Checking or savings account": 0.8094555873925502,
+        "Credit card": 0.8066176470588236,
+        "Money transfer, virtual currency, or money service": 0.5582990397805213,
+        "Mortgage": 0.921875,
+        "Credit reporting or other personal consumer reports": 0.7363636363636363
+      },
+      "fit_seconds": 2.2018889999999374,
+      "prediction_ms_per_doc": 0.2037921956805075,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 1.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "order": 9,
+      "accuracy": 0.7529450261780105,
+      "macro_f1": 0.6246040510166962,
+      "per_class_recall": {
+        "Debt collection": 0.9614775725593667,
+        "Checking or savings account": 0.8696275071633238,
+        "Credit card": 0.7705882352941177,
+        "Money transfer, virtual currency, or money service": 0.13443072702331962,
+        "Mortgage": 0.748046875,
+        "Credit reporting or other personal consumer reports": 0.16818181818181818
+      },
+      "fit_seconds": 20.13319170000068,
+      "prediction_ms_per_doc": 3.176463743455396,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 1.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "order": 10,
+      "accuracy": 0.7779777486910995,
+      "macro_f1": 0.7149220078466567,
+      "per_class_recall": {
+        "Debt collection": 0.9013192612137203,
+        "Checking or savings account": 0.8653295128939829,
+        "Credit card": 0.7977941176470589,
+        "Money transfer, virtual currency, or money service": 0.32510288065843623,
+        "Mortgage": 0.802734375,
+        "Credit reporting or other personal consumer reports": 0.4818181818181818
+      },
+      "fit_seconds": 17.521299,
+      "prediction_ms_per_doc": 3.1295026505235124,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 1.0,
+        "gamma": 1.0,
+        "class_weight": null
+      },
+      "order": 11,
+      "accuracy": 0.7527814136125655,
+      "macro_f1": 0.6243478989468604,
+      "per_class_recall": {
+        "Debt collection": 0.9614775725593667,
+        "Checking or savings account": 0.8689111747851003,
+        "Credit card": 0.7705882352941177,
+        "Money transfer, virtual currency, or money service": 0.13443072702331962,
+        "Mortgage": 0.748046875,
+        "Credit reporting or other personal consumer reports": 0.16818181818181818
+      },
+      "fit_seconds": 20.138981400001285,
+      "prediction_ms_per_doc": 3.071414757853433,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 1.0,
+        "gamma": 1.0,
+        "class_weight": "balanced"
+      },
+      "order": 12,
+      "accuracy": 0.7784685863874345,
+      "macro_f1": 0.7156124178828452,
+      "per_class_recall": {
+        "Debt collection": 0.9013192612137203,
+        "Checking or savings account": 0.8653295128939829,
+        "Credit card": 0.7985294117647059,
+        "Money transfer, virtual currency, or money service": 0.3278463648834019,
+        "Mortgage": 0.802734375,
+        "Credit reporting or other personal consumer reports": 0.4818181818181818
+      },
+      "fit_seconds": 18.003258700002334,
+      "prediction_ms_per_doc": 3.137820320680547,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "order": 13,
+      "accuracy": 0.7769960732984293,
+      "macro_f1": 0.690478564557592,
+      "per_class_recall": {
+        "Debt collection": 0.9530343007915567,
+        "Checking or savings account": 0.8538681948424068,
+        "Credit card": 0.7845588235294118,
+        "Money transfer, virtual currency, or money service": 0.29766803840877915,
+        "Mortgage": 0.78515625,
+        "Credit reporting or other personal consumer reports": 0.29545454545454547
+      },
+      "fit_seconds": 20.720638800001325,
+      "prediction_ms_per_doc": 3.3923763252619565,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 4.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "order": 14,
+      "accuracy": 0.7773232984293194,
+      "macro_f1": 0.6907027871451308,
+      "per_class_recall": {
+        "Debt collection": 0.9530343007915567,
+        "Checking or savings account": 0.8538681948424068,
+        "Credit card": 0.7860294117647059,
+        "Money transfer, virtual currency, or money service": 0.29766803840877915,
+        "Mortgage": 0.78515625,
+        "Credit reporting or other personal consumer reports": 0.29545454545454547
+      },
+      "fit_seconds": 20.7500854000009,
+      "prediction_ms_per_doc": 3.3947564626962277,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 4.0,
+        "gamma": 1.0,
+        "class_weight": null
+      },
+      "order": 15,
+      "accuracy": 0.7774869109947644,
+      "macro_f1": 0.692790198752428,
+      "per_class_recall": {
+        "Debt collection": 0.9530343007915567,
+        "Checking or savings account": 0.8531518624641834,
+        "Credit card": 0.7838235294117647,
+        "Money transfer, virtual currency, or money service": 0.3004115226337449,
+        "Mortgage": 0.787109375,
+        "Credit reporting or other personal consumer reports": 0.30454545454545456
+      },
+      "fit_seconds": 20.61896600000182,
+      "prediction_ms_per_doc": 3.3990230202878746,
+      "convergence_warnings": 0
+    },
+    {
+      "family": "rbf_svc",
+      "params": {
+        "C": 4.0,
+        "gamma": 1.0,
+        "class_weight": "balanced"
+      },
+      "order": 16,
+      "accuracy": 0.7776505235602095,
+      "macro_f1": 0.6933665741423131,
+      "per_class_recall": {
+        "Debt collection": 0.9525065963060686,
+        "Checking or savings account": 0.8531518624641834,
+        "Credit card": 0.7852941176470588,
+        "Money transfer, virtual currency, or money service": 0.3004115226337449,
+        "Mortgage": 0.78515625,
+        "Credit reporting or other personal consumer reports": 0.3090909090909091
+      },
+      "fit_seconds": 20.55127089999951,
+      "prediction_ms_per_doc": 3.2327367801045246,
+      "convergence_warnings": 0
+    }
+  ],
+  "family_best": {
+    "naive_bayes": {
+      "family": "naive_bayes",
+      "params": {
+        "alpha": 1.0
+      },
+      "order": 1,
+      "accuracy": 0.7480366492146597,
+      "macro_f1": 0.7171977374596579,
+      "per_class_recall": {
+        "Debt collection": 0.7825857519788918,
+        "Checking or savings account": 0.830945558739255,
+        "Credit card": 0.7264705882352941,
+        "Money transfer, virtual currency, or money service": 0.4444444444444444,
+        "Mortgage": 0.8984375,
+        "Credit reporting or other personal consumer reports": 0.7136363636363636
+      },
+      "fit_seconds": 0.42010040000059234,
+      "prediction_ms_per_doc": 0.25573884162314475,
+      "convergence_warnings": 0
+    },
+    "logistic_regression": {
+      "family": "logistic_regression",
+      "params": {
+        "C": 4.0,
+        "class_weight": "balanced"
+      },
+      "order": 8,
+      "accuracy": 0.8049738219895288,
+      "macro_f1": 0.7696823192662445,
+      "per_class_recall": {
+        "Debt collection": 0.8717678100263853,
+        "Checking or savings account": 0.8094555873925502,
+        "Credit card": 0.8066176470588236,
+        "Money transfer, virtual currency, or money service": 0.5582990397805213,
+        "Mortgage": 0.921875,
+        "Credit reporting or other personal consumer reports": 0.7363636363636363
+      },
+      "fit_seconds": 2.2018889999999374,
+      "prediction_ms_per_doc": 0.2037921956805075,
+      "convergence_warnings": 0
+    },
+    "rbf_svc": {
+      "family": "rbf_svc",
+      "params": {
+        "C": 1.0,
+        "gamma": 1.0,
+        "class_weight": "balanced"
+      },
+      "order": 12,
+      "accuracy": 0.7784685863874345,
+      "macro_f1": 0.7156124178828452,
+      "per_class_recall": {
+        "Debt collection": 0.9013192612137203,
+        "Checking or savings account": 0.8653295128939829,
+        "Credit card": 0.7985294117647059,
+        "Money transfer, virtual currency, or money service": 0.3278463648834019,
+        "Mortgage": 0.802734375,
+        "Credit reporting or other personal consumer reports": 0.4818181818181818
+      },
+      "fit_seconds": 18.003258700002334,
+      "prediction_ms_per_doc": 3.137820320680547,
+      "convergence_warnings": 0
+    }
+  },
+  "tfidf_matrix": {
+    "train_shape": [
+      3615,
+      20000
+    ],
+    "validation_shape": [
+      6112,
+      20000
+    ],
+    "train_csr_bytes": 5649312,
+    "validation_csr_bytes": 10155276,
+    "train_dense_float32_bytes": 289200000,
+    "validation_dense_float32_bytes": 488960000,
+    "tfidf_vocabulary_size": 20000,
+    "vectorizer_fit_seconds": 1.0083687000005739,
+    "validation_transform_seconds": 1.2345557999997254,
+    "idf_fit_on_train_only": true
+  },
+  "selection_basis": {
+    "frozen_at_utc": "2026-11-26T10:58:24.414938+00:00",
+    "config_sha256": "548d6c3a5c1172f8ed6ed55048cfcad931be87519532641c82ffec916b759475",
+    "source_sha256": "850d5d220285abecb4d4b94ae4c92a8f318476ce14bd0460c3d6361c79ae9694",
+    "validation_only": true,
+    "may_outcomes_consulted_for_this_selection": false,
+    "may_previously_inspected_in_stage2": true,
+    "candidate_count": 17,
+    "selected_family": "logistic_regression",
+    "selected_params": {
+      "C": 4.0,
+      "class_weight": "balanced"
+    },
+    "selected_validation": {
+      "family": "logistic_regression",
+      "params": {
+        "C": 4.0,
+        "class_weight": "balanced"
+      },
+      "order": 8,
+      "accuracy": 0.8049738219895288,
+      "macro_f1": 0.7696823192662445,
+      "per_class_recall": {
+        "Debt collection": 0.8717678100263853,
+        "Checking or savings account": 0.8094555873925502,
+        "Credit card": 0.8066176470588236,
+        "Money transfer, virtual currency, or money service": 0.5582990397805213,
+        "Mortgage": 0.921875,
+        "Credit reporting or other personal consumer reports": 0.7363636363636363
+      },
+      "fit_seconds": 2.2018889999999374,
+      "prediction_ms_per_doc": 0.2037921956805075,
+      "convergence_warnings": 0
+    },
+    "family_best": {
+      "naive_bayes": {
+        "family": "naive_bayes",
+        "params": {
+          "alpha": 1.0
+        },
+        "order": 1,
+        "accuracy": 0.7480366492146597,
+        "macro_f1": 0.7171977374596579,
+        "per_class_recall": {
+          "Debt collection": 0.7825857519788918,
+          "Checking or savings account": 0.830945558739255,
+          "Credit card": 0.7264705882352941,
+          "Money transfer, virtual currency, or money service": 0.4444444444444444,
+          "Mortgage": 0.8984375,
+          "Credit reporting or other personal consumer reports": 0.7136363636363636
+        },
+        "fit_seconds": 0.42010040000059234,
+        "prediction_ms_per_doc": 0.25573884162314475,
+        "convergence_warnings": 0
+      },
+      "logistic_regression": {
+        "family": "logistic_regression",
+        "params": {
+          "C": 4.0,
+          "class_weight": "balanced"
+        },
+        "order": 8,
+        "accuracy": 0.8049738219895288,
+        "macro_f1": 0.7696823192662445,
+        "per_class_recall": {
+          "Debt collection": 0.8717678100263853,
+          "Checking or savings account": 0.8094555873925502,
+          "Credit card": 0.8066176470588236,
+          "Money transfer, virtual currency, or money service": 0.5582990397805213,
+          "Mortgage": 0.921875,
+          "Credit reporting or other personal consumer reports": 0.7363636363636363
+        },
+        "fit_seconds": 2.2018889999999374,
+        "prediction_ms_per_doc": 0.2037921956805075,
+        "convergence_warnings": 0
+      },
+      "rbf_svc": {
+        "family": "rbf_svc",
+        "params": {
+          "C": 1.0,
+          "gamma": 1.0,
+          "class_weight": "balanced"
+        },
+        "order": 12,
+        "accuracy": 0.7784685863874345,
+        "macro_f1": 0.7156124178828452,
+        "per_class_recall": {
+          "Debt collection": 0.9013192612137203,
+          "Checking or savings account": 0.8653295128939829,
+          "Credit card": 0.7985294117647059,
+          "Money transfer, virtual currency, or money service": 0.3278463648834019,
+          "Mortgage": 0.802734375,
+          "Credit reporting or other personal consumer reports": 0.4818181818181818
+        },
+        "fit_seconds": 18.003258700002334,
+        "prediction_ms_per_doc": 3.137820320680547,
+        "convergence_warnings": 0
+      }
+    },
+    "global_best_validation_macro_f1": 0.7696823192662445,
+    "shortlist_families": [
+      "logistic_regression"
+    ],
+    "eligible_families": [
+      "logistic_regression"
+    ],
+    "constraints_passed": true,
+    "reason": "within 0.01 of best April macro-F1; recall and latency gates passed; frozen family preference"
+  },
+  "selection_basis_file_sha256": "2f6b8619d0599ff8f059256aec41b7f102bffdd953806a57b327dfcef2fbcc59",
+  "validation_robustness": {
+    "naive_bayes": {
+      "clean_macro_f1": 0.7171977374596579,
+      "perturbed_macro_f1": 0.7110158625184365,
+      "delta_perturbed_minus_clean": -0.006181874941221355,
+      "changed_prediction_count": 228
+    },
+    "logistic_regression": {
+      "clean_macro_f1": 0.7696823192662445,
+      "perturbed_macro_f1": 0.7713580253629622,
+      "delta_perturbed_minus_clean": 0.001675706096717633,
+      "changed_prediction_count": 284
+    },
+    "rbf_svc": {
+      "clean_macro_f1": 0.7156124178828452,
+      "perturbed_macro_f1": 0.7112944250643173,
+      "delta_perturbed_minus_clean": -0.00431799281852796,
+      "changed_prediction_count": 237
+    }
+  },
+  "logistic_ablation": {
+    "validation_accuracy": 0.806119109947644,
+    "validation_macro_f1": 0.7750910315687073,
+    "vocabulary_size": 6881,
+    "not_used_for_selection": true
+  },
+  "logistic_learning_curve": [
+    {
+      "fraction": 0.25,
+      "train_n": 903,
+      "validation_accuracy": 0.7642342931937173,
+      "validation_macro_f1": 0.7100540908396887,
+      "vocabulary_size": 20000
+    },
+    {
+      "fraction": 0.5,
+      "train_n": 1807,
+      "validation_accuracy": 0.7887761780104712,
+      "validation_macro_f1": 0.7468731468053655,
+      "vocabulary_size": 20000
+    },
+    {
+      "fraction": 1.0,
+      "train_n": 3615,
+      "validation_accuracy": 0.8049738219895288,
+      "validation_macro_f1": 0.7696823192662445,
+      "vocabulary_size": 20000
+    }
+  ],
+  "safe_predeclared_logistic_terms": {
+    "debt": {
+      "Checking or savings account": -2.0971415935939617,
+      "Credit card": -1.647214067469027,
+      "Credit reporting or other personal consumer reports": -1.515541289185102,
+      "Debt collection": 8.308509634493138,
+      "Money transfer, virtual currency, or money service": -1.4778521863289262,
+      "Mortgage": -1.570760497916129
+    },
+    "collector": {
+      "Checking or savings account": -0.4405240683384618,
+      "Credit card": -0.7313452528551184,
+      "Credit reporting or other personal consumer reports": -0.4951994849526363,
+      "Debt collection": 2.3006187178404165,
+      "Money transfer, virtual currency, or money service": -0.3517465751279436,
+      "Mortgage": -0.2818033365662745
+    },
+    "credit": {
+      "Checking or savings account": -2.9377682842637243,
+      "Credit card": 4.053676923548752,
+      "Credit reporting or other personal consumer reports": 2.039179492662979,
+      "Debt collection": 1.2322919979706721,
+      "Money transfer, virtual currency, or money service": -3.076806354284454,
+      "Mortgage": -1.3105737756341844
+    },
+    "card": {
+      "Checking or savings account": -0.4721038517023633,
+      "Credit card": 7.542536894653759,
+      "Credit reporting or other personal consumer reports": -1.9810087131945546,
+      "Debt collection": -2.012016210278698,
+      "Money transfer, virtual currency, or money service": -0.6409582134752564,
+      "Mortgage": -2.4364499060028995
+    },
+    "checking": {
+      "Checking or savings account": 2.898182736065813,
+      "Credit card": -0.8159258739506502,
+      "Credit reporting or other personal consumer reports": -0.615354583723501,
+      "Debt collection": -0.7821956619775217,
+      "Money transfer, virtual currency, or money service": -0.000422413249647491,
+      "Mortgage": -0.6842842031645028
+    },
+    "savings": {
+      "Checking or savings account": 1.3299185646867093,
+      "Credit card": -0.2554821491457563,
+      "Credit reporting or other personal consumer reports": -0.19589207491174365,
+      "Debt collection": -0.33612471227910923,
+      "Money transfer, virtual currency, or money service": -0.2694781621511362,
+      "Mortgage": -0.27294146619896953
+    },
+    "transfer": {
+      "Checking or savings account": -0.052560802235222685,
+      "Credit card": -1.167364048522633,
+      "Credit reporting or other personal consumer reports": -0.9596720725797977,
+      "Debt collection": -1.5273504350344882,
+      "Money transfer, virtual currency, or money service": 4.1180696392846,
+      "Mortgage": -0.4111222809124511
+    },
+    "mortgage": {
+      "Checking or savings account": -2.264013479569089,
+      "Credit card": -2.4908425581497076,
+      "Credit reporting or other personal consumer reports": -0.9623918865766252,
+      "Debt collection": -2.577550697883589,
+      "Money transfer, virtual currency, or money service": -2.1249500032994137,
+      "Mortgage": 10.419748625478407
+    },
+    "escrow": {
+      "Checking or savings account": -1.0204393698723768,
+      "Credit card": -1.3385609044588285,
+      "Credit reporting or other personal consumer reports": -0.5960801987976325,
+      "Debt collection": -0.24339518993429704,
+      "Money transfer, virtual currency, or money service": -0.7013819490787723,
+      "Mortgage": 3.8998576121419175
+    },
+    "report": {
+      "Checking or savings account": -1.5417885576397359,
+      "Credit card": -0.28289621658142794,
+      "Credit reporting or other personal consumer reports": 2.220880525427654,
+      "Debt collection": 1.104059947528106,
+      "Money transfer, virtual currency, or money service": -0.5193991190013828,
+      "Mortgage": -0.9808565797332319
+    },
+    "bureau": {
+      "Checking or savings account": -0.3305384488065904,
+      "Credit card": -0.3065030801544482,
+      "Credit reporting or other personal consumer reports": 0.9444807002075368,
+      "Debt collection": 0.2723661296390834,
+      "Money transfer, virtual currency, or money service": -0.144239072258485,
+      "Mortgage": -0.4355662286270999
+    }
+  },
+  "may_retrospective": {
+    "models": {
+      "naive_bayes": {
+        "params": {
+          "alpha": 1.0
+        },
+        "primary_seed": 42,
+        "metrics": {
+          "n": 2742,
+          "correct": 2034,
+          "accuracy": 0.7417943107221007,
+          "macro_f1": 0.7171524616079957,
+          "coverage": 1.0,
+          "accuracy_when_auto": 0.7417943107221007,
+          "per_class": {
+            "Debt collection": {
+              "support": 772,
+              "precision": 0.889060092449923,
+              "recall": 0.7474093264248705,
+              "f1": 0.8121041520056298
+            },
+            "Checking or savings account": {
+              "support": 649,
+              "precision": 0.6499388004895961,
+              "recall": 0.8181818181818182,
+              "f1": 0.7244201909959073
+            },
+            "Credit card": {
+              "support": 665,
+              "precision": 0.7374810318664643,
+              "recall": 0.7308270676691729,
+              "f1": 0.7341389728096677
+            },
+            "Money transfer, virtual currency, or money service": {
+              "support": 249,
+              "precision": 0.6776315789473685,
+              "recall": 0.41365461847389556,
+              "f1": 0.513715710723192
+            },
+            "Mortgage": {
+              "support": 241,
+              "precision": 0.852,
+              "recall": 0.8838174273858921,
+              "f1": 0.8676171079429735
+            },
+            "Credit reporting or other personal consumer reports": {
+              "support": 166,
+              "precision": 0.5767441860465117,
+              "recall": 0.7469879518072289,
+              "f1": 0.6509186351706037
+            }
+          },
+          "confusion_matrix": {
+            "Debt collection": {
+              "Debt collection": 577,
+              "Checking or savings account": 48,
+              "Credit card": 68,
+              "Money transfer, virtual currency, or money service": 3,
+              "Mortgage": 23,
+              "Credit reporting or other personal consumer reports": 53,
+              "review": 0
+            },
+            "Checking or savings account": {
+              "Debt collection": 7,
+              "Checking or savings account": 531,
+              "Credit card": 67,
+              "Money transfer, virtual currency, or money service": 30,
+              "Mortgage": 4,
+              "Credit reporting or other personal consumer reports": 10,
+              "review": 0
+            },
+            "Credit card": {
+              "Debt collection": 33,
+              "Checking or savings account": 99,
+              "Credit card": 486,
+              "Money transfer, virtual currency, or money service": 14,
+              "Mortgage": 8,
+              "Credit reporting or other personal consumer reports": 25,
+              "review": 0
+            },
+            "Money transfer, virtual currency, or money service": {
+              "Debt collection": 0,
+              "Checking or savings account": 123,
+              "Credit card": 22,
+              "Money transfer, virtual currency, or money service": 103,
+              "Mortgage": 0,
+              "Credit reporting or other personal consumer reports": 1,
+              "review": 0
+            },
+            "Mortgage": {
+              "Debt collection": 4,
+              "Checking or savings account": 12,
+              "Credit card": 9,
+              "Money transfer, virtual currency, or money service": 1,
+              "Mortgage": 213,
+              "Credit reporting or other personal consumer reports": 2,
+              "review": 0
+            },
+            "Credit reporting or other personal consumer reports": {
+              "Debt collection": 28,
+              "Checking or savings account": 4,
+              "Credit card": 7,
+              "Money transfer, virtual currency, or money service": 1,
+              "Mortgage": 2,
+              "Credit reporting or other personal consumer reports": 124,
+              "review": 0
+            }
+          },
+          "accuracy_95_wilson": [
+            0.7250830583989745,
+            0.7578290178756335
+          ],
+          "coverage_95_wilson": [
+            0.998600990305411,
+            0.9999999999999999
+          ],
+          "accuracy_when_auto_95_wilson": [
+            0.7250830583989745,
+            0.7578290178756335
+          ],
+          "macro_f1_95_bootstrap": [
+            0.697419512065423,
+            0.7361573839322858
+          ]
+        },
+        "repeats": [
+          {
+            "seed": 42,
+            "accuracy": 0.7417943107221007,
+            "macro_f1": 0.7171524616079957,
+            "fit_timing": {
+              "vectorizer_seconds": 0.0,
+              "model_fit_seconds": 0.41918489999989106,
+              "end_to_end_fit_seconds": 0.41918489999989106
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 0.6954134000006889,
+              "batch_ms_per_document": 0.25361539022636354,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 0.23688400002356502,
+              "individual_median_ms": 0.21889999970881036,
+              "individual_p95_ms": 0.4932000010740012
+            },
+            "training_matrix": null
+          },
+          {
+            "seed": 43,
+            "accuracy": 0.7417943107221007,
+            "macro_f1": 0.7171524616079957,
+            "fit_timing": {
+              "vectorizer_seconds": 0.0,
+              "model_fit_seconds": 0.4136404000000766,
+              "end_to_end_fit_seconds": 0.4136404000000766
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 0.7143976999996084,
+              "batch_ms_per_document": 0.2605389132018995,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 0.24421099997198326,
+              "individual_median_ms": 0.2268999996886123,
+              "individual_p95_ms": 0.501599999552127
+            },
+            "training_matrix": null
+          },
+          {
+            "seed": 44,
+            "accuracy": 0.7417943107221007,
+            "macro_f1": 0.7171524616079957,
+            "fit_timing": {
+              "vectorizer_seconds": 0.0,
+              "model_fit_seconds": 0.41575489999922866,
+              "end_to_end_fit_seconds": 0.41575489999922866
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 0.6973217000013392,
+              "batch_ms_per_document": 0.254311342086557,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 0.23852300000726245,
+              "individual_median_ms": 0.22360000002663583,
+              "individual_p95_ms": 0.4893000004813075
+            },
+            "training_matrix": null
+          }
+        ],
+        "repeat_macro_f1_range": [
+          0.7171524616079957,
+          0.7171524616079957
+        ],
+        "repeat_accuracy_range": [
+          0.7417943107221007,
+          0.7417943107221007
+        ]
+      },
+      "logistic_regression": {
+        "params": {
+          "C": 4.0,
+          "class_weight": "balanced"
+        },
+        "primary_seed": 42,
+        "metrics": {
+          "n": 2742,
+          "correct": 2195,
+          "accuracy": 0.8005105762217359,
+          "macro_f1": 0.7746251380820371,
+          "coverage": 1.0,
+          "accuracy_when_auto": 0.8005105762217359,
+          "per_class": {
+            "Debt collection": {
+              "support": 772,
+              "precision": 0.907967032967033,
+              "recall": 0.8562176165803109,
+              "f1": 0.8813333333333333
+            },
+            "Checking or savings account": {
+              "support": 649,
+              "precision": 0.7408963585434174,
+              "recall": 0.8151001540832049,
+              "f1": 0.7762289068231841
+            },
+            "Credit card": {
+              "support": 665,
+              "precision": 0.8061538461538461,
+              "recall": 0.7879699248120301,
+              "f1": 0.7969581749049429
+            },
+            "Money transfer, virtual currency, or money service": {
+              "support": 249,
+              "precision": 0.6747572815533981,
+              "recall": 0.5582329317269076,
+              "f1": 0.610989010989011
+            },
+            "Mortgage": {
+              "support": 241,
+              "precision": 0.9264069264069265,
+              "recall": 0.8879668049792531,
+              "f1": 0.9067796610169492
+            },
+            "Credit reporting or other personal consumer reports": {
+              "support": 166,
+              "precision": 0.6009389671361502,
+              "recall": 0.7710843373493976,
+              "f1": 0.6754617414248021
+            }
+          },
+          "confusion_matrix": {
+            "Debt collection": {
+              "Debt collection": 661,
+              "Checking or savings account": 9,
+              "Credit card": 35,
+              "Money transfer, virtual currency, or money service": 5,
+              "Mortgage": 10,
+              "Credit reporting or other personal consumer reports": 52,
+              "review": 0
+            },
+            "Checking or savings account": {
+              "Debt collection": 9,
+              "Checking or savings account": 529,
+              "Credit card": 58,
+              "Money transfer, virtual currency, or money service": 47,
+              "Mortgage": 1,
+              "Credit reporting or other personal consumer reports": 5,
+              "review": 0
+            },
+            "Credit card": {
+              "Debt collection": 22,
+              "Checking or savings account": 73,
+              "Credit card": 524,
+              "Money transfer, virtual currency, or money service": 14,
+              "Mortgage": 5,
+              "Credit reporting or other personal consumer reports": 27,
+              "review": 0
+            },
+            "Money transfer, virtual currency, or money service": {
+              "Debt collection": 2,
+              "Checking or savings account": 90,
+              "Credit card": 18,
+              "Money transfer, virtual currency, or money service": 139,
+              "Mortgage": 0,
+              "Credit reporting or other personal consumer reports": 0,
+              "review": 0
+            },
+            "Mortgage": {
+              "Debt collection": 7,
+              "Checking or savings account": 11,
+              "Credit card": 7,
+              "Money transfer, virtual currency, or money service": 1,
+              "Mortgage": 214,
+              "Credit reporting or other personal consumer reports": 1,
+              "review": 0
+            },
+            "Credit reporting or other personal consumer reports": {
+              "Debt collection": 27,
+              "Checking or savings account": 2,
+              "Credit card": 8,
+              "Money transfer, virtual currency, or money service": 0,
+              "Mortgage": 1,
+              "Credit reporting or other personal consumer reports": 128,
+              "review": 0
+            }
+          },
+          "accuracy_95_wilson": [
+            0.7851372543978313,
+            0.8150430636267191
+          ],
+          "coverage_95_wilson": [
+            0.998600990305411,
+            0.9999999999999999
+          ],
+          "accuracy_when_auto_95_wilson": [
+            0.7851372543978313,
+            0.8150430636267191
+          ],
+          "macro_f1_95_bootstrap": [
+            0.7560260807766488,
+            0.7919053411303194
+          ]
+        },
+        "repeats": [
+          {
+            "seed": 42,
+            "accuracy": 0.8005105762217359,
+            "macro_f1": 0.7746251380820371,
+            "fit_timing": {
+              "vectorizer_seconds": 0.9051849999996193,
+              "model_fit_seconds": 0.9561698999987129,
+              "end_to_end_fit_seconds": 1.8613548999983323
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 0.5463713999997708,
+              "batch_ms_per_document": 0.199260175054621,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 0.49583500005610404,
+              "individual_median_ms": 0.4620499994416605,
+              "individual_p95_ms": 0.7378000009339303
+            },
+            "training_matrix": {
+              "shape": [
+                3615,
+                20000
+              ],
+              "csr_bytes": 5649312,
+              "dense_float32_bytes": 289200000,
+              "convergence_warnings": 0
+            }
+          },
+          {
+            "seed": 43,
+            "accuracy": 0.8005105762217359,
+            "macro_f1": 0.7746251380820371,
+            "fit_timing": {
+              "vectorizer_seconds": 0.9578151999994589,
+              "model_fit_seconds": 0.955645199999708,
+              "end_to_end_fit_seconds": 1.9134603999991668
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 0.5541826000007859,
+              "batch_ms_per_document": 0.20210889861443687,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 0.49699599996529287,
+              "individual_median_ms": 0.4686499996751081,
+              "individual_p95_ms": 0.7337000006373273
+            },
+            "training_matrix": {
+              "shape": [
+                3615,
+                20000
+              ],
+              "csr_bytes": 5649312,
+              "dense_float32_bytes": 289200000,
+              "convergence_warnings": 0
+            }
+          },
+          {
+            "seed": 44,
+            "accuracy": 0.8005105762217359,
+            "macro_f1": 0.7746251380820371,
+            "fit_timing": {
+              "vectorizer_seconds": 0.9634626000006392,
+              "model_fit_seconds": 0.9531430000006367,
+              "end_to_end_fit_seconds": 1.9166056000012759
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 0.5658191999991686,
+              "batch_ms_per_document": 0.2063527352294561,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 0.4955389999122417,
+              "individual_median_ms": 0.46614999973826343,
+              "individual_p95_ms": 0.7652000003872672
+            },
+            "training_matrix": {
+              "shape": [
+                3615,
+                20000
+              ],
+              "csr_bytes": 5649312,
+              "dense_float32_bytes": 289200000,
+              "convergence_warnings": 0
+            }
+          }
+        ],
+        "repeat_macro_f1_range": [
+          0.7746251380820371,
+          0.7746251380820371
+        ],
+        "repeat_accuracy_range": [
+          0.8005105762217359,
+          0.8005105762217359
+        ]
+      },
+      "rbf_svc": {
+        "params": {
+          "C": 1.0,
+          "gamma": 1.0,
+          "class_weight": "balanced"
+        },
+        "primary_seed": 42,
+        "metrics": {
+          "n": 2742,
+          "correct": 2146,
+          "accuracy": 0.7826404084609774,
+          "macro_f1": 0.7260218813533476,
+          "coverage": 1.0,
+          "accuracy_when_auto": 0.7826404084609774,
+          "per_class": {
+            "Debt collection": {
+              "support": 772,
+              "precision": 0.8434466019417476,
+              "recall": 0.9002590673575129,
+              "f1": 0.8709273182957393
+            },
+            "Checking or savings account": {
+              "support": 649,
+              "precision": 0.6812121212121212,
+              "recall": 0.8659476117103235,
+              "f1": 0.762550881953867
+            },
+            "Credit card": {
+              "support": 665,
+              "precision": 0.7916041979010495,
+              "recall": 0.793984962406015,
+              "f1": 0.7927927927927928
+            },
+            "Money transfer, virtual currency, or money service": {
+              "support": 249,
+              "precision": 0.8020833333333334,
+              "recall": 0.3092369477911647,
+              "f1": 0.4463768115942029
+            },
+            "Mortgage": {
+              "support": 241,
+              "precision": 0.98,
+              "recall": 0.8132780082987552,
+              "f1": 0.8888888888888888
+            },
+            "Credit reporting or other personal consumer reports": {
+              "support": 166,
+              "precision": 0.676923076923077,
+              "recall": 0.5301204819277109,
+              "f1": 0.5945945945945946
+            }
+          },
+          "confusion_matrix": {
+            "Debt collection": {
+              "Debt collection": 695,
+              "Checking or savings account": 15,
+              "Credit card": 34,
+              "Money transfer, virtual currency, or money service": 1,
+              "Mortgage": 3,
+              "Credit reporting or other personal consumer reports": 24,
+              "review": 0
+            },
+            "Checking or savings account": {
+              "Debt collection": 13,
+              "Checking or savings account": 562,
+              "Credit card": 54,
+              "Money transfer, virtual currency, or money service": 17,
+              "Mortgage": 1,
+              "Credit reporting or other personal consumer reports": 2,
+              "review": 0
+            },
+            "Credit card": {
+              "Debt collection": 37,
+              "Checking or savings account": 84,
+              "Credit card": 528,
+              "Money transfer, virtual currency, or money service": 1,
+              "Mortgage": 0,
+              "Credit reporting or other personal consumer reports": 15,
+              "review": 0
+            },
+            "Money transfer, virtual currency, or money service": {
+              "Debt collection": 2,
+              "Checking or savings account": 147,
+              "Credit card": 23,
+              "Money transfer, virtual currency, or money service": 77,
+              "Mortgage": 0,
+              "Credit reporting or other personal consumer reports": 0,
+              "review": 0
+            },
+            "Mortgage": {
+              "Debt collection": 15,
+              "Checking or savings account": 16,
+              "Credit card": 13,
+              "Money transfer, virtual currency, or money service": 0,
+              "Mortgage": 196,
+              "Credit reporting or other personal consumer reports": 1,
+              "review": 0
+            },
+            "Credit reporting or other personal consumer reports": {
+              "Debt collection": 62,
+              "Checking or savings account": 1,
+              "Credit card": 15,
+              "Money transfer, virtual currency, or money service": 0,
+              "Mortgage": 0,
+              "Credit reporting or other personal consumer reports": 88,
+              "review": 0
+            }
+          },
+          "accuracy_95_wilson": [
+            0.7668129456373501,
+            0.7976770379415657
+          ],
+          "coverage_95_wilson": [
+            0.998600990305411,
+            0.9999999999999999
+          ],
+          "accuracy_when_auto_95_wilson": [
+            0.7668129456373501,
+            0.7976770379415657
+          ],
+          "macro_f1_95_bootstrap": [
+            0.7066407755108816,
+            0.7437139418980863
+          ]
+        },
+        "repeats": [
+          {
+            "seed": 42,
+            "accuracy": 0.7826404084609774,
+            "macro_f1": 0.7260218813533476,
+            "fit_timing": {
+              "vectorizer_seconds": 0.9437969999999041,
+              "model_fit_seconds": 16.858017099999415,
+              "end_to_end_fit_seconds": 17.80181409999932
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 9.392227399999683,
+              "batch_ms_per_document": 3.4253199854119925,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 4.311382000032609,
+              "individual_median_ms": 4.46265000027779,
+              "individual_p95_ms": 6.216699999640696
+            },
+            "training_matrix": {
+              "shape": [
+                3615,
+                20000
+              ],
+              "csr_bytes": 5649312,
+              "dense_float32_bytes": 289200000,
+              "convergence_warnings": 0
+            }
+          },
+          {
+            "seed": 43,
+            "accuracy": 0.7826404084609774,
+            "macro_f1": 0.7260218813533476,
+            "fit_timing": {
+              "vectorizer_seconds": 1.0312273999988975,
+              "model_fit_seconds": 16.405949500000133,
+              "end_to_end_fit_seconds": 17.43717689999903
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 9.391940800000157,
+              "batch_ms_per_document": 3.4252154631656295,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 4.246001000010438,
+              "individual_median_ms": 4.257550000147603,
+              "individual_p95_ms": 6.195800000568852
+            },
+            "training_matrix": {
+              "shape": [
+                3615,
+                20000
+              ],
+              "csr_bytes": 5649312,
+              "dense_float32_bytes": 289200000,
+              "convergence_warnings": 0
+            }
+          },
+          {
+            "seed": 44,
+            "accuracy": 0.7826404084609774,
+            "macro_f1": 0.7260218813533476,
+            "fit_timing": {
+              "vectorizer_seconds": 0.9542418000000907,
+              "model_fit_seconds": 17.199804800000493,
+              "end_to_end_fit_seconds": 18.154046600000584
+            },
+            "prediction_timing": {
+              "batch_seconds_including_transform": 8.577298500000325,
+              "batch_ms_per_document": 3.1281176148797685,
+              "individual_sample_n": 100,
+              "individual_mean_ms": 4.3099500000425905,
+              "individual_median_ms": 4.432650000126159,
+              "individual_p95_ms": 5.860699999175267
+            },
+            "training_matrix": {
+              "shape": [
+                3615,
+                20000
+              ],
+              "csr_bytes": 5649312,
+              "dense_float32_bytes": 289200000,
+              "convergence_warnings": 0
+            }
+          }
+        ],
+        "repeat_macro_f1_range": [
+          0.7260218813533476,
+          0.7260218813533476
+        ],
+        "repeat_accuracy_range": [
+          0.7826404084609774,
+          0.7826404084609774
+        ]
+      }
+    },
+    "majority": {
+      "n": 2742,
+      "correct": 772,
+      "accuracy": 0.2815463165572575,
+      "macro_f1": 0.07323088597988996,
+      "coverage": 1.0,
+      "accuracy_when_auto": 0.2815463165572575,
+      "per_class": {
+        "Debt collection": {
+          "support": 772,
+          "precision": 0.2815463165572575,
+          "recall": 1.0,
+          "f1": 0.43938531587933977
+        },
+        "Checking or savings account": {
+          "support": 649,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Credit card": {
+          "support": 665,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Money transfer, virtual currency, or money service": {
+          "support": 249,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Mortgage": {
+          "support": 241,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Credit reporting or other personal consumer reports": {
+          "support": 166,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "Debt collection": {
+          "Debt collection": 772,
+          "Checking or savings account": 0,
+          "Credit card": 0,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 0,
+          "review": 0
+        },
+        "Checking or savings account": {
+          "Debt collection": 649,
+          "Checking or savings account": 0,
+          "Credit card": 0,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 0,
+          "review": 0
+        },
+        "Credit card": {
+          "Debt collection": 665,
+          "Checking or savings account": 0,
+          "Credit card": 0,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 0,
+          "review": 0
+        },
+        "Money transfer, virtual currency, or money service": {
+          "Debt collection": 249,
+          "Checking or savings account": 0,
+          "Credit card": 0,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 0,
+          "review": 0
+        },
+        "Mortgage": {
+          "Debt collection": 241,
+          "Checking or savings account": 0,
+          "Credit card": 0,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 0,
+          "review": 0
+        },
+        "Credit reporting or other personal consumer reports": {
+          "Debt collection": 166,
+          "Checking or savings account": 0,
+          "Credit card": 0,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 0,
+          "review": 0
+        }
+      },
+      "accuracy_95_wilson": [
+        0.26502688651219497,
+        0.29867698424422995
+      ],
+      "coverage_95_wilson": [
+        0.998600990305411,
+        0.9999999999999999
+      ],
+      "accuracy_when_auto_95_wilson": [
+        0.26502688651219497,
+        0.29867698424422995
+      ],
+      "macro_f1_95_bootstrap": [
+        0.07008448540706605,
+        0.07666385846672283
+      ]
+    },
+    "rules_from_stage1": {
+      "n": 2742,
+      "correct": 1111,
+      "accuracy": 0.4051787016776076,
+      "macro_f1": 0.4816080392780601,
+      "coverage": 0.5860685630926331,
+      "accuracy_when_auto": 0.6913503422526447,
+      "per_class": {
+        "Debt collection": {
+          "support": 772,
+          "precision": 0.8997613365155132,
+          "recall": 0.4883419689119171,
+          "f1": 0.6330814441645676
+        },
+        "Checking or savings account": {
+          "support": 649,
+          "precision": 0.7195571955719557,
+          "recall": 0.300462249614792,
+          "f1": 0.42391304347826086
+        },
+        "Credit card": {
+          "support": 665,
+          "precision": 0.8754578754578755,
+          "recall": 0.3593984962406015,
+          "f1": 0.509594882729211
+        },
+        "Money transfer, virtual currency, or money service": {
+          "support": 249,
+          "precision": 0.7419354838709677,
+          "recall": 0.09236947791164658,
+          "f1": 0.16428571428571428
+        },
+        "Mortgage": {
+          "support": 241,
+          "precision": 0.9244186046511628,
+          "recall": 0.6597510373443983,
+          "f1": 0.7699757869249395
+        },
+        "Credit reporting or other personal consumer reports": {
+          "support": 166,
+          "precision": 0.2675736961451247,
+          "recall": 0.7108433734939759,
+          "f1": 0.38879736408566723
+        }
+      },
+      "confusion_matrix": {
+        "Debt collection": {
+          "Debt collection": 377,
+          "Checking or savings account": 11,
+          "Credit card": 10,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 3,
+          "Credit reporting or other personal consumer reports": 235,
+          "review": 136
+        },
+        "Checking or savings account": {
+          "Debt collection": 8,
+          "Checking or savings account": 195,
+          "Credit card": 13,
+          "Money transfer, virtual currency, or money service": 6,
+          "Mortgage": 6,
+          "Credit reporting or other personal consumer reports": 7,
+          "review": 414
+        },
+        "Credit card": {
+          "Debt collection": 20,
+          "Checking or savings account": 22,
+          "Credit card": 239,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 3,
+          "Credit reporting or other personal consumer reports": 60,
+          "review": 321
+        },
+        "Money transfer, virtual currency, or money service": {
+          "Debt collection": 4,
+          "Checking or savings account": 41,
+          "Credit card": 9,
+          "Money transfer, virtual currency, or money service": 23,
+          "Mortgage": 1,
+          "Credit reporting or other personal consumer reports": 2,
+          "review": 169
+        },
+        "Mortgage": {
+          "Debt collection": 5,
+          "Checking or savings account": 2,
+          "Credit card": 2,
+          "Money transfer, virtual currency, or money service": 2,
+          "Mortgage": 159,
+          "Credit reporting or other personal consumer reports": 19,
+          "review": 52
+        },
+        "Credit reporting or other personal consumer reports": {
+          "Debt collection": 5,
+          "Checking or savings account": 0,
+          "Credit card": 0,
+          "Money transfer, virtual currency, or money service": 0,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 118,
+          "review": 43
+        }
+      },
+      "accuracy_95_wilson": [
+        0.3869485850604183,
+        0.42367413012600985
+      ],
+      "coverage_95_wilson": [
+        0.5675252496951547,
+        0.6043710549817797
+      ],
+      "accuracy_when_auto_95_wilson": [
+        0.6683312435030041,
+        0.7134567944397522
+      ],
+      "macro_f1_95_bootstrap": [
+        0.4625406968852688,
+        0.49990741378434533
+      ]
+    },
+    "rules_review_reasons": {
+      "ambiguous": 118,
+      "no_rule_match": 1011,
+      "too_long": 6
+    },
+    "phase2_nb_reference": {
+      "n": 2742,
+      "correct": 2034,
+      "accuracy": 0.7417943107221007,
+      "macro_f1": 0.7171524616079957,
+      "coverage": 1.0,
+      "accuracy_when_auto": 0.7417943107221007,
+      "per_class": {
+        "Debt collection": {
+          "support": 772,
+          "precision": 0.889060092449923,
+          "recall": 0.7474093264248705,
+          "f1": 0.8121041520056298
+        },
+        "Checking or savings account": {
+          "support": 649,
+          "precision": 0.6499388004895961,
+          "recall": 0.8181818181818182,
+          "f1": 0.7244201909959073
+        },
+        "Credit card": {
+          "support": 665,
+          "precision": 0.7374810318664643,
+          "recall": 0.7308270676691729,
+          "f1": 0.7341389728096677
+        },
+        "Money transfer, virtual currency, or money service": {
+          "support": 249,
+          "precision": 0.6776315789473685,
+          "recall": 0.41365461847389556,
+          "f1": 0.513715710723192
+        },
+        "Mortgage": {
+          "support": 241,
+          "precision": 0.852,
+          "recall": 0.8838174273858921,
+          "f1": 0.8676171079429735
+        },
+        "Credit reporting or other personal consumer reports": {
+          "support": 166,
+          "precision": 0.5767441860465117,
+          "recall": 0.7469879518072289,
+          "f1": 0.6509186351706037
+        }
+      },
+      "confusion_matrix": {
+        "Debt collection": {
+          "Debt collection": 577,
+          "Checking or savings account": 48,
+          "Credit card": 68,
+          "Money transfer, virtual currency, or money service": 3,
+          "Mortgage": 23,
+          "Credit reporting or other personal consumer reports": 53,
+          "review": 0
+        },
+        "Checking or savings account": {
+          "Debt collection": 7,
+          "Checking or savings account": 531,
+          "Credit card": 67,
+          "Money transfer, virtual currency, or money service": 30,
+          "Mortgage": 4,
+          "Credit reporting or other personal consumer reports": 10,
+          "review": 0
+        },
+        "Credit card": {
+          "Debt collection": 33,
+          "Checking or savings account": 99,
+          "Credit card": 486,
+          "Money transfer, virtual currency, or money service": 14,
+          "Mortgage": 8,
+          "Credit reporting or other personal consumer reports": 25,
+          "review": 0
+        },
+        "Money transfer, virtual currency, or money service": {
+          "Debt collection": 0,
+          "Checking or savings account": 123,
+          "Credit card": 22,
+          "Money transfer, virtual currency, or money service": 103,
+          "Mortgage": 0,
+          "Credit reporting or other personal consumer reports": 1,
+          "review": 0
+        },
+        "Mortgage": {
+          "Debt collection": 4,
+          "Checking or savings account": 12,
+          "Credit card": 9,
+          "Money transfer, virtual currency, or money service": 1,
+          "Mortgage": 213,
+          "Credit reporting or other personal consumer reports": 2,
+          "review": 0
+        },
+        "Credit reporting or other personal consumer reports": {
+          "Debt collection": 28,
+          "Checking or savings account": 4,
+          "Credit card": 7,
+          "Money transfer, virtual currency, or money service": 1,
+          "Mortgage": 2,
+          "Credit reporting or other personal consumer reports": 124,
+          "review": 0
+        }
+      },
+      "accuracy_95_wilson": [
+        0.7250830583989745,
+        0.7578290178756335
+      ],
+      "coverage_95_wilson": [
+        0.998600990305411,
+        0.9999999999999999
+      ],
+      "accuracy_when_auto_95_wilson": [
+        0.7250830583989745,
+        0.7578290178756335
+      ],
+      "macro_f1_95_bootstrap": [
+        0.697419512065423,
+        0.7361573839322858
+      ]
+    },
+    "selected_family": "logistic_regression",
+    "selected_confusion_matrix": {
+      "Debt collection": {
+        "Debt collection": 661,
+        "Checking or savings account": 9,
+        "Credit card": 35,
+        "Money transfer, virtual currency, or money service": 5,
+        "Mortgage": 10,
+        "Credit reporting or other personal consumer reports": 52,
+        "review": 0
+      },
+      "Checking or savings account": {
+        "Debt collection": 9,
+        "Checking or savings account": 529,
+        "Credit card": 58,
+        "Money transfer, virtual currency, or money service": 47,
+        "Mortgage": 1,
+        "Credit reporting or other personal consumer reports": 5,
+        "review": 0
+      },
+      "Credit card": {
+        "Debt collection": 22,
+        "Checking or savings account": 73,
+        "Credit card": 524,
+        "Money transfer, virtual currency, or money service": 14,
+        "Mortgage": 5,
+        "Credit reporting or other personal consumer reports": 27,
+        "review": 0
+      },
+      "Money transfer, virtual currency, or money service": {
+        "Debt collection": 2,
+        "Checking or savings account": 90,
+        "Credit card": 18,
+        "Money transfer, virtual currency, or money service": 139,
+        "Mortgage": 0,
+        "Credit reporting or other personal consumer reports": 0,
+        "review": 0
+      },
+      "Mortgage": {
+        "Debt collection": 7,
+        "Checking or savings account": 11,
+        "Credit card": 7,
+        "Money transfer, virtual currency, or money service": 1,
+        "Mortgage": 214,
+        "Credit reporting or other personal consumer reports": 1,
+        "review": 0
+      },
+      "Credit reporting or other personal consumer reports": {
+        "Debt collection": 27,
+        "Checking or savings account": 2,
+        "Credit card": 8,
+        "Money transfer, virtual currency, or money service": 0,
+        "Mortgage": 1,
+        "Credit reporting or other personal consumer reports": 128,
+        "review": 0
+      }
+    },
+    "paired_delta_selected_minus_nb": {
+      "delta_macro_f1": 0.05747267647404142,
+      "ci_95_percentile": [
+        0.04303560993697508,
+        0.0737961722344106
+      ],
+      "draws": 500,
+      "seed": 42,
+      "resampling_unit": "same May complaint row"
+    },
+    "subgroups_selected": {
+      "length_lt500": {
+        "n": 576,
+        "suppressed_below_min_n": false,
+        "accuracy": 0.7586805555555556,
+        "correct": 437,
+        "accuracy_95_wilson": [
+          0.7220974104292394,
+          0.7918361751513517
+        ],
+        "class_support": {
+          "Debt collection": 217,
+          "Checking or savings account": 129,
+          "Credit card": 109,
+          "Money transfer, virtual currency, or money service": 39,
+          "Mortgage": 26,
+          "Credit reporting or other personal consumer reports": 56
+        }
+      },
+      "length_500_1999": {
+        "n": 1544,
+        "suppressed_below_min_n": false,
+        "accuracy": 0.8044041450777202,
+        "correct": 1242,
+        "accuracy_95_wilson": [
+          0.7838735563309484,
+          0.8234237832274512
+        ],
+        "class_support": {
+          "Debt collection": 433,
+          "Checking or savings account": 369,
+          "Credit card": 387,
+          "Money transfer, virtual currency, or money service": 146,
+          "Mortgage": 127,
+          "Credit reporting or other personal consumer reports": 82
+        }
+      },
+      "length_ge2000": {
+        "n": 622,
+        "suppressed_below_min_n": false,
+        "accuracy": 0.8295819935691319,
+        "correct": 516,
+        "accuracy_95_wilson": [
+          0.7980316096932054,
+          0.8570863826056503
+        ],
+        "class_support": {
+          "Debt collection": 122,
+          "Checking or savings account": 151,
+          "Credit card": 169,
+          "Money transfer, virtual currency, or money service": 64,
+          "Mortgage": 88,
+          "Credit reporting or other personal consumer reports": 28
+        }
+      },
+      "redacted": {
+        "n": 2256,
+        "suppressed_below_min_n": false,
+        "accuracy": 0.800531914893617,
+        "correct": 1806,
+        "accuracy_95_wilson": [
+          0.7835377595754064,
+          0.8165043339560721
+        ],
+        "class_support": {
+          "Debt collection": 602,
+          "Checking or savings account": 547,
+          "Credit card": 578,
+          "Money transfer, virtual currency, or money service": 223,
+          "Mortgage": 214,
+          "Credit reporting or other personal consumer reports": 92
+        }
+      },
+      "not_redacted": {
+        "n": 486,
+        "suppressed_below_min_n": false,
+        "accuracy": 0.8004115226337448,
+        "correct": 389,
+        "accuracy_95_wilson": [
+          0.7625820745179707,
+          0.833529166664018
+        ],
+        "class_support": {
+          "Debt collection": 170,
+          "Checking or savings account": 102,
+          "Credit card": 87,
+          "Money transfer, virtual currency, or money service": 26,
+          "Mortgage": 27,
+          "Credit reporting or other personal consumer reports": 74
+        }
+      },
+      "may_1_15": {
+        "n": 2292,
+        "suppressed_below_min_n": false,
+        "accuracy": 0.800174520069808,
+        "correct": 1834,
+        "accuracy_95_wilson": [
+          0.7833078794364522,
+          0.8160366418123325
+        ],
+        "class_support": {
+          "Debt collection": 666,
+          "Checking or savings account": 562,
+          "Credit card": 549,
+          "Money transfer, virtual currency, or money service": 237,
+          "Mortgage": 195,
+          "Credit reporting or other personal consumer reports": 83
+        }
+      },
+      "may_16_31": {
+        "n": 450,
+        "suppressed_below_min_n": false,
+        "accuracy": 0.8022222222222222,
+        "correct": 361,
+        "accuracy_95_wilson": [
+          0.7629284753764083,
+          0.8363997585553071
+        ],
+        "class_support": {
+          "Debt collection": 106,
+          "Checking or savings account": 87,
+          "Credit card": 116,
+          "Money transfer, virtual currency, or money service": 12,
+          "Mortgage": 46,
+          "Credit reporting or other personal consumer reports": 83
+        }
+      }
+    },
+    "top_off_diagonal_selected": [
+      {
+        "true": "Money transfer, virtual currency, or money service",
+        "predicted": "Checking or savings account",
+        "n": 90
+      },
+      {
+        "true": "Credit card",
+        "predicted": "Checking or savings account",
+        "n": 73
+      },
+      {
+        "true": "Checking or savings account",
+        "predicted": "Credit card",
+        "n": 58
+      },
+      {
+        "true": "Debt collection",
+        "predicted": "Credit reporting or other personal consumer reports",
+        "n": 52
+      },
+      {
+        "true": "Checking or savings account",
+        "predicted": "Money transfer, virtual currency, or money service",
+        "n": 47
+      },
+      {
+        "true": "Debt collection",
+        "predicted": "Credit card",
+        "n": 35
+      }
+    ],
+    "selected_disagreement_counts": {
+      "naive_bayes": 451,
+      "rbf_svc": 295
+    },
+    "selected_vs_each": {
+      "naive_bayes": {
+        "n": 2742,
+        "counts": {
+          "both_correct": 1921,
+          "selected_correct_other_wrong": 274,
+          "other_correct_selected_wrong": 113,
+          "both_wrong": 434,
+          "different_predictions": 451
+        },
+        "top_disagreement_patterns_min_n_5": [
+          {
+            "true": "Debt collection",
+            "selected": "Debt collection",
+            "other": "Credit card",
+            "n": 40
+          },
+          {
+            "true": "Money transfer, virtual currency, or money service",
+            "selected": "Money transfer, virtual currency, or money service",
+            "other": "Checking or savings account",
+            "n": 38
+          },
+          {
+            "true": "Credit card",
+            "selected": "Credit card",
+            "other": "Checking or savings account",
+            "n": 37
+          },
+          {
+            "true": "Debt collection",
+            "selected": "Debt collection",
+            "other": "Checking or savings account",
+            "n": 36
+          },
+          {
+            "true": "Checking or savings account",
+            "selected": "Checking or savings account",
+            "other": "Credit card",
+            "n": 26
+          },
+          {
+            "true": "Checking or savings account",
+            "selected": "Money transfer, virtual currency, or money service",
+            "other": "Checking or savings account",
+            "n": 24
+          },
+          {
+            "true": "Checking or savings account",
+            "selected": "Credit card",
+            "other": "Checking or savings account",
+            "n": 19
+          },
+          {
+            "true": "Credit card",
+            "selected": "Checking or savings account",
+            "other": "Credit card",
+            "n": 15
+          },
+          {
+            "true": "Debt collection",
+            "selected": "Credit reporting or other personal consumer reports",
+            "other": "Debt collection",
+            "n": 14
+          },
+          {
+            "true": "Debt collection",
+            "selected": "Debt collection",
+            "other": "Mortgage",
+            "n": 14
+          }
+        ]
+      },
+      "rbf_svc": {
+        "n": 2742,
+        "counts": {
+          "both_correct": 2045,
+          "selected_correct_other_wrong": 150,
+          "other_correct_selected_wrong": 101,
+          "both_wrong": 446,
+          "different_predictions": 295
+        },
+        "top_disagreement_patterns_min_n_5": [
+          {
+            "true": "Money transfer, virtual currency, or money service",
+            "selected": "Money transfer, virtual currency, or money service",
+            "other": "Checking or savings account",
+            "n": 56
+          },
+          {
+            "true": "Credit reporting or other personal consumer reports",
+            "selected": "Credit reporting or other personal consumer reports",
+            "other": "Debt collection",
+            "n": 35
+          },
+          {
+            "true": "Checking or savings account",
+            "selected": "Money transfer, virtual currency, or money service",
+            "other": "Checking or savings account",
+            "n": 28
+          },
+          {
+            "true": "Debt collection",
+            "selected": "Credit reporting or other personal consumer reports",
+            "other": "Debt collection",
+            "n": 28
+          },
+          {
+            "true": "Checking or savings account",
+            "selected": "Credit card",
+            "other": "Checking or savings account",
+            "n": 10
+          },
+          {
+            "true": "Credit card",
+            "selected": "Credit reporting or other personal consumer reports",
+            "other": "Debt collection",
+            "n": 9
+          },
+          {
+            "true": "Mortgage",
+            "selected": "Mortgage",
+            "other": "Debt collection",
+            "n": 9
+          },
+          {
+            "true": "Credit card",
+            "selected": "Credit card",
+            "other": "Checking or savings account",
+            "n": 8
+          },
+          {
+            "true": "Credit card",
+            "selected": "Credit card",
+            "other": "Debt collection",
+            "n": 8
+          },
+          {
+            "true": "Debt collection",
+            "selected": "Credit card",
+            "other": "Debt collection",
+            "n": 8
+          }
+        ]
+      }
+    }
+  },
+  "resources": {
+    "process_memory": {
+      "rss_bytes_at_end": 253358080,
+      "peak_working_set_bytes": 312229888,
+      "scope": "whole process, not attributable to a single model"
+    },
+    "data_read_seconds": 9.759698199999548,
+    "total_run_seconds": 483.4396020999993,
+    "single_thread_numeric_libraries": true
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.7.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "psutil": "7.1.3",
+    "threadpoolctl": "3.8.0",
+    "cpu_logical_count": 32,
+    "cpu_physical_count": 16,
+    "system_memory_total_bytes": 16844877824,
+    "numeric_thread_limits_requested": 1,
+    "numeric_threadpool_observed": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1
+      }
+    ]
+  },
+  "checks": {
+    "selection_file_written_before_may_predictions": true,
+    "may_used_for_selection": false,
+    "raw_text_exported": false,
+    "phase2_nb_reproduced": true,
+    "all_models_share_may_rows": 2742,
+    "posthoc_selection_unchanged": true,
+    "posthoc_may_metrics_reproduce": true
+  },
+  "posthoc_descriptive_added_utc": "2026-11-26T11:28:55.024488+00:00"
+}

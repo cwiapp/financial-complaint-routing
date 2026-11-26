@@ -37,6 +37,7 @@ python stage2/make_data_card.py --summary stage2/results/summary.json
 
 ## 目录与提交版本
 
+- `stage3/YangZhao_phase3_report.pdf`：阶段三比较建模研究，正文8页、参考文献与附录1页，对应 `phase-3-submission`。统一比较NB、TF-IDF逻辑回归和RBF SVC，按四月验证规则选定逻辑回归进入人工辅助集成。复现说明见 [`stage3/README.md`](stage3/README.md)。
 - `YangZhao_phase1_report.pdf`：阶段一已发布版本的报告副本；阶段一标签仍保留原提交。
 - `stage2/YangZhao_phase2_report.pdf`：阶段二正式报告，正文 6 页，另有 1 页参考文献与附录；对应 `phase-2-submission` 标签。本次格式修订沿用已记录的实验结果。
 - `prototype.py`：数据流式读取、数据审计、规则分流和评价。
