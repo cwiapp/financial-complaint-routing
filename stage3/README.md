@@ -66,6 +66,6 @@ python -m venv .venv
 - `results/summary.json`、`selection_basis.json`、`tuning.csv`、`comparison.csv`、`recall.csv`，自动生成的汇总、选择证据和可读比较表。CSV 成本列取种子42，PDF 比较表取三次均值，字段名标明口径。
 - `make_charts.py`、`results/fig*.png`、`results/fig*.svg`，由汇总生成的四幅研究图。
 - `build_report.py`、`YangZhao_phase3_report.pdf`，中文阶段三报告及生成脚本。
-- `CONTRIBUTIONS.md`，杨俊炜与赵煜凡各50%的职责分工及 AI 辅助范围。
+- `CONTRIBUTIONS.md`，杨俊炜与赵煜凡的职责分工及 AI 辅助范围。
 
-团队确认杨俊炜和赵煜凡阶段三各占50%。杨俊炜负责研究方案、NB/LR、核心比较与选型，赵煜凡负责数据审计、RBF、诊断分析、测试与图表复现。双方共同复核结果、整合报告和检查提交。当前代码、运行和报告由 OpenAI Codex 协助完成。
+杨俊炜负责研究方案、NB/LR、核心比较与选型，赵煜凡负责数据审计、RBF、诊断分析、测试与图表复现。双方共同复核结果、整合报告和检查提交。当前代码、运行和报告由 OpenAI Codex 协助完成。
